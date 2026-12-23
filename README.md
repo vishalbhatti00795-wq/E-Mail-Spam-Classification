@@ -1,5 +1,10 @@
 # 📧 Email Spam Detection Using Deep Learning
 
+[![Live Demo](https://img.shields.io/badge/🚀%20Live%20Demo-View%20App-success?style=for-the-badge)](https://fresh-fruits-classification-8vnwfrcvqwiep32ngrcbm9.streamlit.app/)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-blue?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![Streamlit](https://img.shields.io/badge/Built%20with-Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://streamlit.io/)
+
+
 ## 🚀 Project Overview
 
 This project focuses on building an **Email Spam Detection System using Deep Learning and Natural Language Processing (NLP)**.
