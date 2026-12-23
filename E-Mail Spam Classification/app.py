@@ -175,6 +175,26 @@ def predict_email(text: str, model, tokenizer, max_length: int, stop_words: set)
 
 
 # ==========================================
+# NLTK SETUP
+# ==========================================
+@st.cache_resource
+def setup_nltk():
+    """Ensure required NLTK datasets are available."""
+
+    for resource, path in [
+        ("stopwords", "corpora/stopwords"),
+        ("punkt", "tokenizers/punkt"),
+        ("punkt_tab", "tokenizers/punkt_tab"),
+    ]:
+        try:
+            nltk.data.find(path)
+        except LookupError:
+            nltk.download(resource, quiet=True)
+
+    return set(stopwords.words("english"))
+
+
+# ==========================================
 # INITIALIZE APP
 # ==========================================
 stop_words = setup_nltk()
