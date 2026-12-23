@@ -288,8 +288,6 @@ Open `Email_Spam_Detection.ipynb` and execute the notebook cells to reproduce th
 
 Some potential improvements for this project include:
 
-- Developing a web application using Streamlit.
-- Creating a real-time email spam detection interface.
 - Performing hyperparameter tuning to improve model performance.
 - Deploying the trained model using Hugging Face Spaces or other cloud platforms.
 - Testing the model on unseen real-world email messages.
@@ -306,6 +304,7 @@ Through this project, I gained practical experience in:
 - Training and evaluating deep learning models.
 - Comparing model performance using multiple evaluation metrics.
 - Saving and reusing trained neural network models.
+- Deploying the project using streamlit cloud.
 
 ## 👨‍💻 Author
 
