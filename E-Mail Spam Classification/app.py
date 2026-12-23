@@ -64,30 +64,66 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
+
 # ==========================================
-# FILE PATHS (Update these to match your files)
+# FILE PATHS (ROBUST DEPLOYMENT PATHS)
 # ==========================================
-MODEL_PATH = "GRU_model.keras"
-TOKENIZER_PATH = "tokenizer.pickle"
-CONFIG_PATH = "config.pkl"
-LABELS_PATH = "label_mapping.pkl"
+from pathlib import Path
+
+# Get the directory where app.py is located
+BASE_DIR = Path(__file__).resolve().parent
+
+# Model and supporting artifact paths
+MODEL_PATH = BASE_DIR / "GRU_model.keras"
+TOKENIZER_PATH = BASE_DIR / "tokenizer.pickle"
+CONFIG_PATH = BASE_DIR / "config.pkl"
+LABELS_PATH = BASE_DIR / "label_mapping.pkl"
+
+
 
 # ==========================================
 # CACHED LOADERS
 # ==========================================
 @st.cache_resource
-def setup_nltk():
-    """Ensure required NLTK datasets are available."""
-    for resource, path in [
-        ("stopwords", "corpora/stopwords"),
-        ("punkt", "tokenizers/punkt"),
-        ("punkt_tab", "tokenizers/punkt_tab"),
-    ]:
-        try:
-            nltk.data.find(path)
-        except LookupError:
-            nltk.download(resource, quiet=True)
-    return set(stopwords.words("english"))
+def load_artifacts():
+    """Load the Keras model, tokenizer, config, and label mapping."""
+
+    # Verify that all required files exist
+    required_files = [
+        MODEL_PATH,
+        TOKENIZER_PATH,
+        CONFIG_PATH,
+        LABELS_PATH,
+    ]
+
+    missing_files = [
+        str(path.name) for path in required_files
+        if not path.is_file()
+    ]
+
+    if missing_files:
+        raise FileNotFoundError(
+            f"Missing model artifacts: {', '.join(missing_files)}"
+            f"\nExpected directory: {BASE_DIR}"
+        )
+
+    # Load trained GRU model
+    model = load_model(str(MODEL_PATH))
+
+    # Load tokenizer
+    with open(TOKENIZER_PATH, "rb") as f:
+        tokenizer = pickle.load(f)
+
+    # Load configuration
+    with open(CONFIG_PATH, "rb") as f:
+        config = pickle.load(f)
+
+    # Load label mapping
+    with open(LABELS_PATH, "rb") as f:
+        labels = pickle.load(f)
+
+    return model, tokenizer, config, labels
+
 
 
 @st.cache_resource
